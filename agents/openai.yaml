@@ -1,4 +1,4 @@
 interface:
-  display_name: "UnitySkills 使用规范"
-  short_description: "规范 UnitySkills 路由、安全调用与验证闭环"
-  default_prompt: "Use $unity-skills-guidelines to route and use UnitySkills safely, including connection, compilation, and tests."
+  display_name: "Unity 项目自动化规范"
+  short_description: "通过 Unity CLI 选择编辑器、编译和执行测试"
+  default_prompt: "使用 $unity-skills-guidelines 连接项目并调用官方 CLI，场景操作使用 $zlua-toolkit。"
