@@ -1,4 +1,4 @@
 interface:
   display_name: "Unity 项目自动化规范"
   short_description: "通过 Unity CLI 选择编辑器、编译和执行测试"
-  default_prompt: "使用 $unity-skills-guidelines 连接项目并调用官方 CLI，场景操作使用 $zlua-toolkit。"
+  default_prompt: "使用 $unity-skills-guidelines 调用项目的 Unity CLI。需要组合场景操作时，用临时 C# 调用 $xuexue-toolkit。"

@@ -36,7 +36,7 @@ def main():
                 current = editor.command("script.recompile_status")
                 status = editor.command("console.status")
                 if current["status"] in ("completed", "up_to_date") and not status["groundTruth"]["compiling"]:
-                    # 域重载后确认编辑器主线程已可处理下一段 Lua。
+                    # 域重载后，通过场景查询确认编辑器主线程已恢复响应。
                     editor.command("scene.list_open")
                     break
             except CliError as exc:

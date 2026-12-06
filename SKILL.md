@@ -1,6 +1,6 @@
 ---
 name: unity-skills-guidelines
-description: 通过官方 Unity CLI 选择编辑器、编译项目、执行临时 Editor C#、读取 Console、运行 Unity Test Framework 测试和截取 Game 或 Scene 视图。场景操作和物体拍摄按任务转到对应的 ZLua Skill。
+description: 通过官方 Unity CLI 选择编辑器、编译项目、运行临时 C#、读取 Console、执行 Unity Test Framework 测试及截取 Game 或 Scene 视图。组合场景操作和物体拍摄使用 Xuexue Toolkit。
 ---
 
 # Unity 项目自动化规范
@@ -9,9 +9,10 @@ description: 通过官方 Unity CLI 选择编辑器、编译项目、执行临�
 
 ## 能力路由
 
-- 场景对象查询、组件修改和 Play 模式虚拟输入使用 [$zlua-toolkit](../zlua-toolkit/SKILL.md)。普通 Lua 和具名 Lua 场景用例都通过 `zlua-toolkit.run` 提交。具名用例的步骤、断言与报告见 [$zlua-scene-tests](../zlua-toolkit/zlua-tools/SceneTests/SKILL.md)。
+- 一条现成 CLI 能完成的操作直接调用。组合场景查询、摆放物体或修改组件时，用临时 C# 调用 Unity API 和 [$xuexue-toolkit](../xuexue-toolkit/SKILL.md) 的工具。
+- 新增编辑器场景测试统一使用临时 C#。Edit 模式的一次性检查用下文的官方 C# 命令。Play 模式需要步骤、断言和截图时，用 `run_csharp_test.py` 提交 `.cs.txt` 并读取最终报告。已有 Lua 场景用例通过 `xuexue-toolkit.run` 复跑。[场景测试 Skill](../xuexue-toolkit/tools/SceneTests/SKILL.md)
 - 获取 Editor Console 用 `unity --format json command console.get --project-path .`。查询编译状态和错误计数用 `console.status`。
-- 保留资产文件的 GUID、对象锚点和其他用户修改。批量属性修改或结构调整通过 Lua 或归属工具执行，检查结果并按实际需要标记和保存目标场景。
+- 批量调整组件属性或层级后，核对目标对象，再按需要保存场景。保留资产 GUID、对象锚点和已有修改。
 - Graphon 业务命令和组件 ContextMenu 使用 [$graphon-workflow](../graphon-workflow/SKILL.md)。
 
 ## 临时 Editor C#
@@ -29,13 +30,13 @@ unity --format json command script run --file Temp/AgentScripts/PlaceProps.cs --
 
 ## 资产文件操作
 
-移动、改名和回收整个文件夹使用 [$zlua-toolkit](../zlua-toolkit/SKILL.md)。
+移动、改名和回收整个文件夹使用 [$xuexue-toolkit-asset-operations](../xuexue-toolkit/tools/AssetOperations/SKILL.md)。
 
 ## 场景画面抓取
 
 - Game 视图使用官方 CLI `unity command capture game_view --project-path .`。
 - Scene 视图使用官方 CLI `unity command capture scene_view --project-path .`。
-- 拍摄指定物体、六视图或指定机位使用 [$zlua-scene-capture](../zlua-toolkit/zlua-tools/SceneCapture/SKILL.md)。
+- 拍摄指定物体、六视图或指定机位使用 [$xuexue-toolkit-scene-capture](../xuexue-toolkit/tools/SceneCapture/SKILL.md)。
 - Windows 上的外部游戏窗口使用 [$windows-game-window-capture](../windows-game-window-capture/SKILL.md)。
 
 ## 编译和 Unity Test Runner
