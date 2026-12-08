@@ -7,6 +7,10 @@ description: 通过官方 Unity CLI 选择编辑器、编译项目、运行临�
 
 从 Unity 项目根目录运行以下命令。用 `unity --format json pipeline editors` 列出编辑器，或用 `python .agents/skills/unity-skills-guidelines/scripts/unity_connect.py --json` 确认当前项目的实例。指定目标时，官方 CLI 用 `--project-path .`，同一项目有多个实例时再加 `--pid <PID>`。本 Skill 的 Python 脚本用 `--target <PID>`。
 
+## Play 模式收尾
+
+使用 Unity 编辑器的任务结束前，检查目标编辑器的 Play 状态。若仍处于 Play 模式，默认停止播放并返回 Edit 模式。需要保留运行现场给用户查看时，暂停播放并确认已暂停。任务交付时，编辑器必须处于 Edit 模式或已暂停的 Play 模式。
+
 ## 能力路由
 
 - 一条现成 CLI 能完成的操作直接调用。组合场景查询、摆放物体或修改组件时，用临时 C# 调用 Unity API 和 [$xuexue-toolkit](../xuexue-toolkit/SKILL.md) 的工具。
